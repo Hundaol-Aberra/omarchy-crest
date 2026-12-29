@@ -44,13 +44,38 @@ bash install.sh
 
 Save the backup path printed in the terminal. It contains your original Hyprland bindings and any existing Omarchy shell configuration.
 
-If you see **Already installed**, the installer stopped to protect your files. For a reinstall, move the existing `kashif.notch` and `kashif.notifications` folders out of `~/.config/omarchy/plugins/` to a safe backup location, then rerun the installer. Keep your original pre-installation backup for restoring the desktop. Updating the Git checkout alone does not update installed files.
+If you see **Already installed**, follow [Update an existing installation](#update-an-existing-installation).
 
 ### 5. Check the result
 
 Look for the three notches at the top of the screen. Press **Super+A** to open the side panel and **Escape** to close it. Click the Wi-Fi icon on the right and use the circular arrow to refresh nearby networks. The same button appears on the center control panel’s Wi-Fi page.
 
 If the bar has not changed, run `omarchy restart shell`. See [Restore](#restore) to undo the installation.
+
+## Update an existing installation
+
+The installer copies both plugins into your desktop configuration. Pulling new commits only updates the source folder. Keep the backup from your **first** installation so you can restore the original desktop later.
+
+1. Open a terminal in the folder you cloned in step 3. Run `git pull --ff-only`. If you used a ZIP, download and extract a fresh copy instead. Confirm you can see `install.sh` and `plugins/` before continuing.
+2. Save your installed copies outside the active plugins folder. This also preserves any local edits.
+
+   ```bash
+   (
+     set -e
+     plugins="$HOME/.config/omarchy/plugins"
+     mkdir -p "$HOME/.local/state"
+     backup=$(mktemp -d "$HOME/.local/state/notch-update.XXXXXXXX")
+     echo "Previous plugins saved in $backup"
+     for id in kashif.notch kashif.notifications; do
+       if [ -e "$plugins/$id" ] || [ -L "$plugins/$id" ]; then
+         mv "$plugins/$id" "$backup/"
+       fi
+     done
+   )
+   ```
+
+3. Once the move succeeds, run `bash install.sh` from the same terminal. The installer skips the shortcut block if it already exists.
+4. Press **Super+A** to verify the side panel opens. Compare any customizations in your saved copies before reapplying them. If installation fails, move any partially installed plugin folders aside and return the saved folders to `~/.config/omarchy/plugins/`, then run `hyprctl reload` and `omarchy restart shell`.
 
 ## Use
 
@@ -61,10 +86,19 @@ If the bar has not changed, run `omarchy restart shell`. See [Restore](#restore)
 
 ## Optional Google Chrome integration
 
-To jump to the playing tab by clicking the track, run `bash chrome-tab.sh`. In chrome://extensions enable Developer mode, choose Load unpacked and select the directory printed by the script. The extension uses tabs and native messaging permissions. Playback controls work independently through MPRIS.
+Playback controls work through MPRIS. To also jump to the playing Chrome tab when you click a track, follow these steps.
+
+1. After installing the notch, run `bash chrome-tab.sh` from the source folder. Copy the folder path it prints.
+2. Open `chrome://extensions` in Google Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the printed folder. The extension uses tabs and native messaging permissions.
+4. Play music in a Chrome tab, switch to another tab and click the track in the notch to test it.
 
 ## Restore
 
-Move both kashif.notch and kashif.notifications out of ~/.config/omarchy/plugins. Restore ~/.config/hypr/bindings.lua and ~/.config/omarchy/shell.json from the printed backup, merging any subsequent edits. If shell.json did not exist previously, move the generated one aside. Run `hyprctl reload` and `omarchy restart shell`. If installed, remove the Chrome extension and its ~/.config/google-chrome/NativeMessagingHosts/local.notch.music.json file.
+1. Locate the **original** backup printed during installation. Run `ls -dt ~/.local/state/notch-backup.*` to list backups, newest first. Check the contents before restoring.
+2. Move `kashif.notch` and `kashif.notifications` out of `~/.config/omarchy/plugins/`. You can use the backup command in [Update an existing installation](#update-an-existing-installation).
+3. Restore the original `bindings.lua` to `~/.config/hypr/` and `shell.json` to `~/.config/omarchy/`. Merge any edits you made since installation. If the original backup has no `shell.json`, move the generated file aside.
+4. Run `hyprctl reload` followed by `omarchy restart shell`. Confirm your previous bar and shortcuts are back.
+5. If you enabled Chrome integration, remove the extension from `chrome://extensions` and move `~/.config/google-chrome/NativeMessagingHosts/local.notch.music.json` out of that folder.
 
 Original projects by Kashif Kamran are [Omarchy Notch](https://github.com/Kashif-Kamran/omarchy-notch) and [Notch Notifications](https://github.com/Kashif-Kamran/omarchy-notch-notifications).
