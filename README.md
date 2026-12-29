@@ -1,6 +1,6 @@
 # Omarchy Notch • custom edition
 
-![Expanded Omarchy notch showing the music player and its pause-and-dismiss button](screenshots/notch.png)
+![Three Omarchy notches showing workspaces on the left, expanded music controls in the center, and system status on the right](screenshots/notch.png)
 
 A snapshot of the customized Kashif Kamran notch and companion notification service. Both retain their original IDs and MIT licenses. Includes the launcher, control center, side panel, notification history, level meters, download progress, music visualizer and media controls.
 
