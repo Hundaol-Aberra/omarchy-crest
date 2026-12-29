@@ -1,4 +1,6 @@
-# Omarchy Notch • custom edition
+# Omarchy Crest
+
+Three notches at the top of your Omarchy desktop put workspaces on the left, music and controls in the center, and system status on the right.
 
 ![Three Omarchy notches showing workspaces on the left, expanded music controls in the center, and system status on the right](screenshots/notch.png)
 
