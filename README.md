@@ -30,8 +30,8 @@ sudo pacman -S --needed git networkmanager python python-gobject xdg-user-dirs f
 ### 3. Download the plugin
 
 ```bash
-git clone https://github.com/Hundaol-Aberra/omarchy-notch.git
-cd omarchy-notch
+git clone https://github.com/Hundaol-Aberra/omarchy-crest.git
+cd omarchy-crest
 ```
 
 Alternatively, choose **Code → Download ZIP** on GitHub, extract the archive and open a terminal in the folder containing `install.sh`.
