@@ -31,7 +31,7 @@ Item {
     run("nmcli radio wifi " + (wifiOn ? "off" : "on"))
     wifiOn = !wifiOn
     reprobe.restart()
-    if (wifiOn) netScan.running = true
+    if (wifiOn) scanNetworks(false)
   }
   function refresh() {
     wifiProbe.running = true
@@ -55,7 +55,7 @@ Item {
   function openPage(p) {
     shownDetail = p
     page = p
-    if (p === "wifi") netScan.running = true
+    if (p === "wifi") scanNetworks(false)
   }
   onPageChanged: syncDiscovery()
   // Re-read after a toggle; the commands take a moment to settle.
@@ -208,14 +208,20 @@ Item {
   property string joining: ""       // SSID being connected
   property string askPassword: ""   // SSID whose password field is open
   property string joinError: ""     // SSID whose last join failed
+  function scanNetworks(force) {
+    if (netScan.running || askPassword !== "") return
+    netScan.forceScan = force
+    netScan.running = true
+  }
   Process {
     id: netScan
-    command: ["sh", "-c", "nmcli -t -f NAME,TYPE connection show | sed -n 's/:802-11-wireless$//p'; echo @@SPLIT@@; nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan auto 2>/dev/null"]
-    stdout: StdioCollector { onStreamFinished: cc.parseNetworks(text) }
+    property bool forceScan: false
+    command: ["sh", "-c", "nmcli -t -f NAME,TYPE connection show | sed -n 's/:802-11-wireless$//p'; echo @@SPLIT@@; nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list --rescan " + (forceScan ? "yes" : "auto") + " 2>/dev/null"]
+    stdout: StdioCollector { onStreamFinished: if (!cc.askPassword) cc.parseNetworks(text) }
   }
   // Keep the list fresh while the page is open — but not while a password is being
   // typed: a refresh rebuilds the rows, which wiped the field and dropped its focus.
-  Timer { interval: 8000; repeat: true; running: cc.active && cc.page === "wifi" && cc.askPassword === ""; onTriggered: netScan.running = true }
+  Timer { interval: 8000; repeat: true; running: cc.active && cc.page === "wifi" && cc.askPassword === ""; onTriggered: cc.scanNetworks(false) }
 
   function parseNetworks(text) {
     var parts = text.split("@@SPLIT@@")
@@ -260,7 +266,7 @@ Item {
         cc.joinError = ""
       }
       cc.joining = ""
-      netScan.running = true
+      cc.scanNetworks(false)
       wifiProbe.running = true
     }
   }
@@ -632,6 +638,15 @@ Item {
       on: cc.wifiOn
       onBack: cc.page = "main"
       onToggled: cc.toggleWifi()
+      WifiRefresh {
+        anchors.right: parent.right
+        anchors.rightMargin: 56
+        anchors.verticalCenter: parent.verticalCenter
+        ui: cc.ui
+        enabled: cc.wifiOn && !cc.askPassword && !cc.joining
+        busy: netScan.running
+        onRequested: cc.scanNetworks(true)
+      }
     }
     Card {
       height: !cc.wifiOn || cc.networks.length === 0 ? 56 : Math.min(nets.contentHeight, 6 * 48 + 48) + 8

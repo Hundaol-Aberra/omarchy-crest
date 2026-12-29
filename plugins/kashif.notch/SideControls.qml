@@ -1,4 +1,6 @@
 import QtQuick
+import QtQuick.Layouts
+import Quickshell.Networking
 import qs.Ui as Ui
 import qs.Commons as Commons
 import Quickshell
@@ -102,6 +104,23 @@ Rectangle {
       card.height = Qt.binding(() => Math.round(panel.drawnHeight * (centerNotch ? centerNotch.calendarReveal : bar.reveal)))
       detailInset.createObject(card)
       first.parent.z = 1
+      if (widget.moduleName === "omarchy.network") {
+        function addRefresh(node) {
+          if (!node) return
+          if (node instanceof Ui.ToggleSwitch && node.parent instanceof RowLayout) {
+            networkRefresh.createObject(node.parent, {networkPanel: widget})
+            return true
+          }
+          for (var child of node.children) if (addRefresh(child)) return true
+          return false
+        }
+        if (panel.content) {
+          panel.loadedContentChanged.connect(function() {
+            if (panel.loadedContent) addRefresh(panel.loadedContent)
+          })
+        }
+        addRefresh(panel.loadedContent || first.parent)
+      }
       // Some panels populate device rows asynchronously after the first open.
       if (panel.content) {
         panel.loadedContentChanged.connect(function() {
@@ -124,6 +143,19 @@ Rectangle {
       color: bar.ui.card
       border.width: 1
       border.color: bar.ui.hairline
+    }
+  }
+
+  Component {
+    id: networkRefresh
+    WifiRefresh {
+      required property var networkPanel
+      ui: bar.ui
+      Layout.alignment: Qt.AlignVCenter
+      enabled: Networking.wifiEnabled && networkPanel.canToggleWifi && !networkPanel.switchingNetwork
+      busy: networkPanel.scanning || scanFeedback.running
+      Timer { id: scanFeedback; interval: 2000 }
+      onRequested: { scanFeedback.restart(); networkPanel.refresh(true) }
     }
   }
 

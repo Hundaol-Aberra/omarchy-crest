@@ -4,15 +4,53 @@
 
 A snapshot of the customized Kashif Kamran notch and companion notification service. Both retain their original IDs and MIT licenses. Includes the launcher, control center, side panel, notification history, level meters, download progress, music visualizer and media controls.
 
-## Install on Omarchy 4.x
+## Step-by-step installation on Omarchy 4.x
 
-Use an Omarchy desktop with Quickshell and Hyprland Lua bindings. For spectrum and download progress, have Python, python-gobject, xdg-user-dirs, fftw and parec available. Extract the archive and run this from the extracted omarchy-notch folder as your desktop user.
+### 1. Check your desktop
+
+Open a terminal in your Omarchy session. Run these commands as your desktop user.
+
+```bash
+command -v omarchy omarchy-shell hyprctl qs
+test -f ~/.config/hypr/bindings.lua && echo "Lua bindings found"
+```
+
+You should see four command paths and `Lua bindings found`. This plugin needs Omarchy’s Quickshell desktop and Hyprland Lua bindings. If anything is missing, check your Omarchy installation before continuing.
+
+### 2. Install the dependencies
+
+Git downloads the source. NetworkManager provides `nmcli` for Wi-Fi. The remaining packages support the visualizer, download progress and Python helpers.
+
+```bash
+sudo pacman -S --needed git networkmanager python python-gobject xdg-user-dirs fftw libpulse
+```
+
+### 3. Download the plugin
+
+```bash
+git clone https://github.com/Hundaol-Aberra/omarchy-notch.git
+cd omarchy-notch
+```
+
+Alternatively, choose **Code → Download ZIP** on GitHub, extract the archive and open a terminal in the folder containing `install.sh`.
+
+### 4. Run the installer
+
+The installer replaces the bar, enables the bundled notification service, disables the stock notifications and on-screen display, adds shortcuts and restarts the shell. Run it **without sudo**.
 
 ```bash
 bash install.sh
 ```
 
-The installer refuses to overwrite either existing plugin. It backs up bindings.lua and any existing shell.json under ~/.local/state/notch-backup.*, installs both plugins, replaces the bar, switches from stock notifications and OSD to the notch, appends shortcuts and restarts the shell. Keep the printed backup path.
+Save the backup path printed in the terminal. It contains your original Hyprland bindings and any existing Omarchy shell configuration.
+
+If you see **Already installed**, the installer stopped to protect your files. For a reinstall, move the existing `kashif.notch` and `kashif.notifications` folders out of `~/.config/omarchy/plugins/` to a safe backup location, then rerun the installer. Keep your original pre-installation backup for restoring the desktop. Updating the Git checkout alone does not update installed files.
+
+### 5. Check the result
+
+Look for the three notches at the top of the screen. Press **Super+A** to open the side panel and **Escape** to close it. Click the Wi-Fi icon on the right and use the circular arrow to refresh nearby networks. The same button appears on the center control panel’s Wi-Fi page.
+
+If the bar has not changed, run `omarchy restart shell`. See [Restore](#restore) to undo the installation.
 
 ## Use
 
