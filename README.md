@@ -6,6 +6,24 @@ Three notches at the top of your Omarchy desktop put workspaces on the left, mus
 
 A snapshot of the customized Kashif Kamran notch and companion notification service. Both retain their original IDs and MIT licenses. Includes the launcher, control center, side panel, notification history, level meters, download progress, music visualizer and media controls.
 
+## Theme gallery
+
+**Catppuccin Latte**
+
+![Crest in Catppuccin Latte with light gray panels over a peach and pink gradient](screenshots/catppuccin-latte.png)
+
+**Gruvbox**
+
+![Crest in Gruvbox with warm cream icons against a woodland painting](screenshots/gruvbox.png)
+
+**Tokyo Night**
+
+![Crest in Tokyo Night with purple panels against fiery clouds](screenshots/tokyo-night.png)
+
+**Nord**
+
+![Crest in Nord with cool blue accents against dark shutters](screenshots/nord.png)
+
 ## Step-by-step installation on Omarchy 4.x
 
 ### 1. Check your desktop
