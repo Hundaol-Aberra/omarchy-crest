@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Notch Music Tab",
+  "version": "1.0",
+  "description": "Focus the tab playing the music shown in the Omarchy notch.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3GNYVdsD13tNcSbIvbRVRiN27t+2+BIuJ2RejIEmHjmwL7GuDG6Qbc9Gjpo+bDJXQbe9o95CSmeoyDDOomHE5Rvb7zrMrBbHZ2S/CpzIjgqrYGUOdl4VHyuHAFIW+0RP9GA4Xhm0XS8BSAvu0tABo/w7qbQaPKxJH9IvwnsaEnrKafOAp4IcRbHGGpy2mGtwwg1MvYQkpS61PaJ98PbehitHdwHpD1Kh1OSfJhRb1dGgfozaV6OcV3of3hX6LgdR9bblzLuAsrW82JTWc2o2z7q5meaB9g6AiG4FF3qCCcGCdmJDBqfRqdwka+lYEZKWAb+JqGiBYed+qLembV+iAQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  }
+}

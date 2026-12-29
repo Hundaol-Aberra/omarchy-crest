@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "kashif.notifications",
+  "name": "Notch Notifications",
+  "version": "1.0.0-custom.1",
+  "author": "kashif",
+  "description": "Omarchy's notification daemon without corner toasts, so kashif.notch shows them; keeps 50 in history",
+  "kinds": [
+    "service"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.notifications"
+  }
+}
